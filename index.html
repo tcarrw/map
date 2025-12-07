@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>map · plnt.earth</title>
+<meta name="color-scheme" content="dark">
+<style>
+/* ------------------------------------------------------------
+   CORE THEME
+------------------------------------------------------------- */
+:root{
+  --bg:#0a0b0d;
+  --ink:#f4f4f4;
+  --panel:rgba(255,255,255,0.04);
+  --bee:#ffcc66;
+  --ring-size:46vmin;
+}
+html,body{
+  margin:0;
+  height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,sans-serif;
+  overflow:hidden;
+}
+
+/* pepper background texture */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,0.03),transparent 70%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%230a0b0d"/><circle cx="20" cy="30" r="1" fill="%23fff" fill-opacity="0.03"/></svg>');
+  background-size:100px 100px;
+  z-index:-3;
+}
+
+/* ------------------------------------------------------------
+   CENTER LOGO + MOON
+------------------------------------------------------------- */
+.logo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-size:2rem;
+  letter-spacing:0.15em;
+  color:rgba(255,255,255,0.08);
+  pointer-events:none;
+  user-select:none;
+  text-transform:uppercase;
+}
+.moon{
+  position:absolute;
+  top:50%;left:50%;
+  width:60px;height:60px;
+  background:radial-gradient(circle at 30% 30%,#ddd,#999 70%,#555);
+  border-radius:50%;
+  transform-origin:-150px center;
+  animation:orbitMoon 18s linear infinite;
+  box-shadow:0 0 12px rgba(255,255,255,0.3);
+}
+@keyframes orbitMoon{
+  from{transform:rotate(0deg) translateX(150px) rotate(0deg);}
+  to{transform:rotate(360deg) translateX(150px) rotate(-360deg);}
+}
+
+/* ------------------------------------------------------------
+   ORBIT CONTAINERS
+------------------------------------------------------------- */
+.system{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:100vmin;height:100vmin;
+  max-width:800px;max-height:800px;
+}
+.ring{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:var(--r-size);height:var(--r-size);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+/* each ring rotates at its own pace */
+.r1{--r-size:20vmin;animation:spin 36s linear infinite reverse;}
+.r2{--r-size:28vmin;animation:spin 64s linear infinite;}
+.r3{--r-size:36vmin;animation:spin 80s linear infinite reverse;}
+.r4{--r-size:48vmin;animation:spin 120s linear infinite;}
+.r5{--r-size:60vmin;animation:spin 160s linear infinite reverse;}
+.r6{--r-size:72vmin;animation:spin 200s linear infinite;}
+.r7{--r-size:84vmin;animation:spin 260s linear infinite reverse;}
+
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+/* ------------------------------------------------------------
+   NODES (DOT + LABEL)
+------------------------------------------------------------- */
+.node{
+  position:absolute;
+  top:50%;left:50%;
+  width:10px;height:10px;
+  border-radius:50%;
+  transform-origin:0 calc(-1 * var(--r-size) / 2);
+  animation:orbitNode var(--speed) linear infinite;
+}
+@keyframes orbitNode{to{transform:rotate(360deg);}}
+
+/* colored dots */
+.marina{background:#b89cff;}
+.sigrid{background:#f6c85f;}
+.dagny{background:#f9a6b2;}
+.sabrina{background:#f5c37d;}
+.ariana{background:#f7d9f0;}
+.dua{background:#a68cff;}
+.taylor{background:#c7a7ff;}
+.monique{background:#2be5c0;}
+.doechii{background:#f54848;}
+.aurora{background:#e0f6ff;}
+.tove{background:#b86b8d;}
+.rosalia{background:#d75f6c;}
+.kim{background:#9aa8b8;}
+
+/* frequency ring nodes */
+.freq128{background:#ffd480;}
+.freq160{background:#ff9d5c;}
+.freq432{background:#a5e2ff;}
+
+/* labels stay upright */
+.label{
+  position:absolute;
+  top:14px;left:50%;
+  transform:translateX(-50%) rotate(0deg);
+  transform-origin:center;
+  white-space:nowrap;
+  font-size:0.7rem;
+  color:var(--ink);
+  pointer-events:none;
+  text-shadow:0 0 4px rgba(0,0,0,0.6);
+}
+
+/* ------------------------------------------------------------
+   FOOTER
+------------------------------------------------------------- */
+footer{
+  position:fixed;
+  bottom:1.2rem;left:0;right:0;
+  text-align:center;
+  font-size:1rem;
+  opacity:0;
+  animation:fadeIn 3s ease forwards;
+  animation-delay:3s;
+}
+footer a{
+  color:var(--bee);
+  text-decoration:none;
+  transition:color .3s ease;
+}
+footer a:hover{color:#fff38e;}
+@keyframes fadeIn{to{opacity:1;}}
+
+</style>
+</head>
+<body>
+
+<div class="logo">PLNT·EARTH</div>
+<div class="moon"></div>
+
+<div class="system">
+
+  <!-- Ring 1 Anchors -->
+  <div class="ring r1">
+    <a href="https://mirrorhoney.plnt.earth" class="node marina" style="--speed:60s;">
+      <div class="label">Marina</div>
+    </a>
+    <a href="https://dagny.plnt.earth" class="node dagny" style="--speed:66s;transform:rotate(40deg);">
+      <div class="label">Dagny</div>
+    </a>
+    <a href="https://sabrina.plnt.earth" class="node sabrina" style="--speed:70s;transform:rotate(80deg);">
+      <div class="label">Sabrina</div>
+    </a>
+    <a href="https://taylor.plnt.earth" class="node taylor" style="--speed:64s;transform:rotate(120deg);">
+      <div class="label">Taylor</div>
+    </a>
+    <a href="https://dua.plnt.earth" class="node dua" style="--speed:72s;transform:rotate(160deg);">
+      <div class="label">Dua</div>
+    </a>
+    <a href="https://monique.plnt.earth" class="node monique" style="--speed:68s;transform:rotate(200deg);">
+      <div class="label">Monique</div>
+    </a>
+    <a href="https://doechii.plnt.earth" class="node doechii" style="--speed:74s;transform:rotate(240deg);">
+      <div class="label">Doechii</div>
+    </a>
+    <a href="https://aurora.plnt.earth" class="node aurora" style="--speed:70s;transform:rotate(280deg);">
+      <div class="label">Aurora</div>
+    </a>
+    <a href="https://tovelo.plnt.earth" class="node tove" style="--speed:76s;transform:rotate(320deg);">
+      <div class="label">Tove</div>
+    </a>
+  </div>
+
+  <!-- Ring 2 Frequency -->
+  <div class="ring r2">
+    <div class="node freq128" style="--speed:80s;">
+      <div class="label">128 Hz</div>
+    </div>
+    <div class="node freq160" style="--speed:82s;transform:rotate(120deg);">
+      <div class="label">160 Hz</div>
+    </div>
+    <div class="node freq432" style="--speed:84s;transform:rotate(240deg);">
+      <div class="label">432 Hz</div>
+    </div>
+  </div>
+
+  <!-- Ring 3 Satellites -->
+  <div class="ring r3">
+    <a href="https://zara.plnt.earth" class="node" style="background:#fce2f8;--speed:100s;">
+      <div class="label">Zara</div>
+    </a>
+    <a href="https://tovestyrke.plnt.earth" class="node" style="background:#e4d5ff;--speed:104s;transform:rotate(180deg);">
+      <div class="label">Tove Styrke</div>
+    </a>
+  </div>
+
+  <!-- Ring 4 Quadrants -->
+  <div class="ring r4">
+    <a href="https://map.plnt.earth" class="node" style="background:#d9b85f;--speed:120s;">
+      <div class="label">Map</div>
+    </a>
+    <a href="https://fire.plnt.earth" class="node" style="background:#e4442f;--speed:118s;transform:rotate(90deg);">
+      <div class="label">Fire</div>
+    </a>
+    <a href="https://knife.plnt.earth" class="node" style="background:#5a6a7f;--speed:122s;transform:rotate(180deg);">
+      <div class="label">Knife</div>
+    </a>
+    <a href="https://key.plnt.earth" class="node" style="background:#b89cff;--speed:124s;transform:rotate(270deg);">
+      <div class="label">Key</div>
+    </a>
+  </div>
+
+  <!-- Ring 5 Corridors -->
+  <div class="ring r5">
+    <a href="https://school.plnt.earth" class="node" style="background:#a8e3ff;--speed:140s;">
+      <div class="label">School</div>
+    </a>
+    <a href="https://fieldlab.plnt.earth" class="node" style="background:#8affc1;--speed:146s;transform:rotate(72deg);">
+      <div class="label">Fieldlab</div>
+    </a>
+    <a href="https://four.plnt.earth" class="node" style="background:#c5b4ff;--speed:150s;transform:rotate(144deg);">
+      <div class="label">Four</div>
+    </a>
+    <a href="https://infinity.plnt.earth" class="node" style="background:#b486f9;--speed:156s;transform:rotate(216deg);">
+      <div class="label">Infinity</div>
+    </a>
+    <a href="https://manifolddynamics.plnt.earth" class="node" style="background:#ffcba4;--speed:160s;transform:rotate(288deg);">
+      <div class="label">Manifold</div>
+    </a>
+  </div>
+
+  <!-- Ring 6 Aura shimmer (decorative) -->
+  <div class="ring r6">
+    <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;
+      background:rgba(255,255,255,0.1);box-shadow:0 0 25px 10px rgba(255,255,255,0.08);
+      transform:translate(-50%,-50%);
+      animation:pulse 5s ease-in-out infinite;">
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  🐝 <a href="https://earth.plnt.earth" target="_blank" rel="noopener">burn earth</a>
+</footer>
+
+</body>
+</html>
