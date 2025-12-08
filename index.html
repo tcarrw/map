@@ -1,277 +1,1312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>map · plnt.earth</title>
-<meta name="color-scheme" content="dark">
-<style>
-/* ------------------------------------------------------------
-   CORE THEME
-------------------------------------------------------------- */
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Map · PLNT.Earth</title>
+  <meta name="description" content="Complete map of the PLNT.Earth ecosystem organized by 13 Illumina anchors - cognitive lenses for navigating time, physics, music, and meaning.">
+  <meta name="color-scheme" content="dark">
+  
+  <style>
+/* ============================================================
+   CORE THEME - Bejeweled Aesthetic
+============================================================ */
 :root{
   --bg:#0a0b0d;
   --ink:#f4f4f4;
-  --panel:rgba(255,255,255,0.04);
-  --bee:#ffcc66;
+  --ink-muted:#c2d0e9;
+  --panel:rgba(15,21,36,0.8);
+  --card:rgba(20,26,42,0.6);
+  --line:rgba(255,255,255,0.12);
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  
+  /* Jewel colors from Bejeweled elevator */
+  --marina-blue:#4ac0b4;
+  --sigrid-gold:#e6c04d;
+  --dua-violet:#a572cf;
+  --doechii-red:#c64747;
+  --monique-cyan:#2be5c0;
+  --ariana-silver:#d4d4d4;
+  --dagny-rose:#f9a6b2;
+  --kim-slate:#6e88a8;
+  --rosalia-cream:#f6f0d8;
+  --sabrina-honey:#f5c37d;
+  --tove-burgundy:#9d1a2b;
+  --aurora-pearl:#e3e6ed;
+  --taylor-lavender:#C4B5FD;
+  
+  --accent:#a4e8ff;
   --ring-size:46vmin;
 }
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
 html,body{
-  margin:0;
   height:100%;
   background:var(--bg);
   color:var(--ink);
-  font-family:system-ui,sans-serif;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  line-height:1.6;
+}
+
+/* Starfield background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 50% 50%,rgba(164,232,255,0.03),transparent 70%),
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent),
+    radial-gradient(1px 1px at 80% 10%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, white, transparent),
+    radial-gradient(1px 1px at 33% 50%, white, transparent),
+    radial-gradient(2px 2px at 70% 90%, white, transparent);
+  background-size:200% 200%;
+  background-position:0% 0%;
+  opacity:0.4;
+  animation:twinkleStars 200s ease-in-out infinite;
+  z-index:-1;
+}
+
+@keyframes twinkleStars{
+  0%,100%{opacity:0.4}
+  50%{opacity:0.6}
+}
+
+/* ============================================================
+   HEADER
+============================================================ */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,11,13,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:1rem 2rem;
+}
+
+.header-content{
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+
+.logo{
+  font-size:1.5rem;
+  font-weight:300;
+  letter-spacing:0.3em;
+  background:linear-gradient(135deg,var(--accent),var(--taylor-lavender));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-transform:uppercase;
+}
+
+.header-nav{
+  display:flex;
+  gap:1.5rem;
+  flex-wrap:wrap;
+}
+
+.header-nav a{
+  color:var(--ink-muted);
+  text-decoration:none;
+  font-size:0.9rem;
+  font-weight:500;
+  transition:color 0.2s ease;
+  white-space:nowrap;
+}
+
+.header-nav a:hover{
+  color:var(--accent);
+}
+
+/* ============================================================
+   HERO SECTION - Orbital Animation
+============================================================ */
+.hero-section{
+  position:relative;
+  min-height:70vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:3rem 2rem;
   overflow:hidden;
 }
 
-/* pepper background texture */
-body::before{
-  content:"";
-  position:fixed;inset:0;
-  background-image:
-    radial-gradient(circle at 50% 50%,rgba(255,255,255,0.03),transparent 70%),
-    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%230a0b0d"/><circle cx="20" cy="30" r="1" fill="%23fff" fill-opacity="0.03"/></svg>');
-  background-size:100px 100px;
-  z-index:-3;
+.hero-title{
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:800;
+  text-align:center;
+  margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--marina-blue),var(--taylor-lavender));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:0.05em;
 }
 
-/* ------------------------------------------------------------
-   CENTER LOGO + MOON
-------------------------------------------------------------- */
-.logo{
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  font-size:2rem;
-  letter-spacing:0.15em;
-  color:rgba(255,255,255,0.08);
-  pointer-events:none;
-  user-select:none;
-  text-transform:uppercase;
+.hero-subtitle{
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:var(--ink-muted);
+  text-align:center;
+  max-width:600px;
+  margin-bottom:3rem;
 }
+
+/* Orbital System */
+.orbital-system{
+  position:relative;
+  width:90vmin;
+  height:90vmin;
+  max-width:700px;
+  max-height:700px;
+}
+
+/* Marina at center */
+.center-anchor{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:80px;
+  height:80px;
+  background:radial-gradient(circle at 30% 30%,var(--marina-blue),#2a8a7f);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  box-shadow:
+    0 0 40px rgba(74,192,180,0.6),
+    inset 0 0 20px rgba(255,255,255,0.3);
+  border:2px solid rgba(255,255,255,0.4);
+  z-index:10;
+  animation:centerGlow 4s ease-in-out infinite;
+}
+
+@keyframes centerGlow{
+  0%,100%{box-shadow:0 0 40px rgba(74,192,180,0.6),inset 0 0 20px rgba(255,255,255,0.3)}
+  50%{box-shadow:0 0 60px rgba(74,192,180,0.9),inset 0 0 30px rgba(255,255,255,0.5)}
+}
+
+/* Moon */
 .moon{
   position:absolute;
-  top:50%;left:50%;
-  width:60px;height:60px;
-  background:radial-gradient(circle at 30% 30%,#ddd,#999 70%,#555);
+  top:50%;
+  left:50%;
+  width:24px;
+  height:24px;
+  background:radial-gradient(circle at 30% 30%,#f4f4f4,#999);
   border-radius:50%;
-  transform-origin:-150px center;
-  animation:orbitMoon 18s linear infinite;
-  box-shadow:0 0 12px rgba(255,255,255,0.3);
+  transform-origin:-200px center;
+  animation:orbitMoon 24s linear infinite;
+  box-shadow:0 0 12px rgba(255,255,255,0.5);
+  z-index:5;
 }
+
 @keyframes orbitMoon{
-  from{transform:rotate(0deg) translateX(150px) rotate(0deg);}
-  to{transform:rotate(360deg) translateX(150px) rotate(-360deg);}
+  from{transform:rotate(0deg) translateX(200px) rotate(0deg)}
+  to{transform:rotate(360deg) translateX(200px) rotate(-360deg)}
 }
 
-/* ------------------------------------------------------------
-   ORBIT CONTAINERS
-------------------------------------------------------------- */
-.system{
+/* Sun/Bee indicator */
+.sun-bee{
   position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:100vmin;height:100vmin;
-  max-width:800px;max-height:800px;
+  top:-60px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:2rem;
+  animation:sunPulse 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 10px rgba(255,204,102,0.6));
 }
-.ring{
+
+@keyframes sunPulse{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(1.1)}
+}
+
+/* Orbital rings */
+.orbit-ring{
   position:absolute;
-  top:50%;left:50%;
+  top:50%;
+  left:50%;
   transform:translate(-50%,-50%);
-  width:var(--r-size);height:var(--r-size);
   border-radius:50%;
   pointer-events:none;
 }
 
-/* each ring rotates at its own pace */
-.r1{--r-size:20vmin;animation:spin 36s linear infinite reverse;}
-.r2{--r-size:28vmin;animation:spin 64s linear infinite;}
-.r3{--r-size:36vmin;animation:spin 80s linear infinite reverse;}
-.r4{--r-size:48vmin;animation:spin 120s linear infinite;}
-.r5{--r-size:60vmin;animation:spin 160s linear infinite reverse;}
-.r6{--r-size:72vmin;animation:spin 200s linear infinite;}
-.r7{--r-size:84vmin;animation:spin 260s linear infinite reverse;}
+.ring-1{
+  width:50vmin;
+  height:50vmin;
+  max-width:500px;
+  max-height:500px;
+  animation:rotateRing 120s linear infinite;
+}
 
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes rotateRing{
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
 
-/* ------------------------------------------------------------
-   NODES (DOT + LABEL)
-------------------------------------------------------------- */
-.node{
+/* Anchor nodes on ring */
+.anchor-node{
   position:absolute;
-  top:50%;left:50%;
-  width:10px;height:10px;
+  top:50%;
+  left:50%;
+  width:16px;
+  height:16px;
   border-radius:50%;
-  transform-origin:0 calc(-1 * var(--r-size) / 2);
+  transform-origin:0 calc(-1 * var(--ring-radius) / 2);
   animation:orbitNode var(--speed) linear infinite;
-}
-@keyframes orbitNode{to{transform:rotate(360deg);}}
-
-/* colored dots */
-.marina{background:#b89cff;}
-.sigrid{background:#f6c85f;}
-.dagny{background:#f9a6b2;}
-.sabrina{background:#f5c37d;}
-.ariana{background:#f7d9f0;}
-.dua{background:#a68cff;}
-.taylor{background:#c7a7ff;}
-.monique{background:#2be5c0;}
-.doechii{background:#f54848;}
-.aurora{background:#e0f6ff;}
-.tove{background:#b86b8d;}
-.rosalia{background:#d75f6c;}
-.kim{background:#9aa8b8;}
-
-/* frequency ring nodes */
-.freq128{background:#ffd480;}
-.freq160{background:#ff9d5c;}
-.freq432{background:#a5e2ff;}
-
-/* labels stay upright */
-.label{
-  position:absolute;
-  top:14px;left:50%;
-  transform:translateX(-50%) rotate(0deg);
-  transform-origin:center;
-  white-space:nowrap;
-  font-size:0.7rem;
-  color:var(--ink);
-  pointer-events:none;
-  text-shadow:0 0 4px rgba(0,0,0,0.6);
+  box-shadow:0 0 12px var(--node-color);
+  background:radial-gradient(circle at 30% 30%, var(--node-color), var(--node-color-dark));
+  border:1px solid rgba(255,255,255,0.3);
 }
 
-/* ------------------------------------------------------------
-   FOOTER
-------------------------------------------------------------- */
-footer{
-  position:fixed;
-  bottom:1.2rem;left:0;right:0;
+@keyframes orbitNode{
+  to{transform:rotate(360deg)}
+}
+
+/* Individual anchor colors and speeds */
+.node-sigrid{--node-color:var(--sigrid-gold);--node-color-dark:#b8943a;--speed:90s;transform:rotate(0deg)}
+.node-dua{--node-color:var(--dua-violet);--node-color-dark:#7d52a0;--speed:95s;transform:rotate(30deg)}
+.node-doechii{--node-color:var(--doechii-red);--node-color-dark:#8f3232;--speed:100s;transform:rotate(60deg)}
+.node-monique{--node-color:var(--monique-cyan);--node-color-dark:#1fa58a;--speed:85s;transform:rotate(90deg)}
+.node-ariana{--node-color:var(--ariana-silver);--node-color-dark:#9a9a9a;--speed:105s;transform:rotate(120deg)}
+.node-dagny{--node-color:var(--dagny-rose);--node-color-dark:#d47582;--speed:92s;transform:rotate(150deg)}
+.node-kim{--node-color:var(--kim-slate);--node-color-dark:#4f6380;--speed:110s;transform:rotate(180deg)}
+.node-rosalia{--node-color:var(--rosalia-cream);--node-color-dark:#c4ba9f;--speed:97s;transform:rotate(210deg)}
+.node-sabrina{--node-color:var(--sabrina-honey);--node-color-dark:#c99955;--speed:88s;transform:rotate(240deg)}
+.node-tove{--node-color:var(--tove-burgundy);--node-color-dark:#6b121c;--speed:115s;transform:rotate(270deg)}
+.node-aurora{--node-color:var(--aurora-pearl);--node-color-dark:#b5b8bf;--speed:93s;transform:rotate(300deg)}
+.node-taylor{--node-color:var(--taylor-lavender);--node-color-dark:#9b84d4;--speed:120s;transform:rotate(330deg)}
+
+.ring-1 .anchor-node{--ring-radius:50vmin}
+
+/* ============================================================
+   MAIN CONTENT - Anchor Directory
+============================================================ */
+.main-content{
+  max-width:1200px;
+  margin:0 auto;
+  padding:2rem;
+}
+
+.intro-section{
   text-align:center;
-  font-size:1rem;
-  opacity:0;
-  animation:fadeIn 3s ease forwards;
-  animation-delay:3s;
+  margin-bottom:4rem;
+  padding:2rem;
+  background:var(--panel);
+  border-radius:20px;
+  border:1px solid var(--line);
+  backdrop-filter:blur(10px);
 }
-footer a{
-  color:var(--bee);
-  text-decoration:none;
-  transition:color .3s ease;
-}
-footer a:hover{color:#fff38e;}
-@keyframes fadeIn{to{opacity:1;}}
 
-</style>
+.intro-title{
+  font-size:clamp(1.5rem,3vw,2rem);
+  margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--accent),var(--taylor-lavender));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.intro-text{
+  font-size:1rem;
+  color:var(--ink-muted);
+  max-width:800px;
+  margin:0 auto;
+  line-height:1.8;
+}
+
+/* Anchor sections */
+.anchor-section{
+  margin-bottom:3rem;
+  background:var(--card);
+  border-radius:20px;
+  padding:2rem;
+  border:1px solid var(--line);
+  backdrop-filter:blur(8px);
+  box-shadow:var(--shadow);
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.anchor-section:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 48px rgba(0,0,0,0.5);
+}
+
+.anchor-header{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:2px solid var(--anchor-color);
+}
+
+.anchor-jewel{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--anchor-color), var(--anchor-color-dark));
+  box-shadow:
+    0 0 20px var(--anchor-color),
+    inset 0 0 12px rgba(255,255,255,0.4);
+  border:2px solid rgba(255,255,255,0.3);
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+}
+
+.anchor-info{
+  flex:1;
+}
+
+.anchor-title{
+  font-size:1.5rem;
+  font-weight:700;
+  margin-bottom:0.3rem;
+  color:var(--ink);
+}
+
+.anchor-subtitle{
+  font-size:0.9rem;
+  color:var(--anchor-color);
+  font-weight:600;
+  letter-spacing:0.05em;
+}
+
+.anchor-description{
+  font-size:0.95rem;
+  color:var(--ink-muted);
+  line-height:1.7;
+  margin-bottom:1.5rem;
+  font-style:italic;
+}
+
+.domain-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1rem;
+}
+
+.domain-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:1rem;
+  transition:all 0.2s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.domain-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:var(--anchor-color);
+  opacity:0.6;
+}
+
+.domain-card:hover{
+  background:rgba(255,255,255,0.05);
+  border-color:var(--anchor-color);
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+
+.domain-link{
+  display:block;
+  color:var(--ink);
+  text-decoration:none;
+}
+
+.domain-icon{
+  font-size:1.8rem;
+  margin-bottom:0.5rem;
+  display:block;
+}
+
+.domain-name{
+  font-size:1rem;
+  font-weight:600;
+  margin-bottom:0.4rem;
+  color:var(--anchor-color);
+}
+
+.domain-url{
+  font-size:0.75rem;
+  font-family:ui-monospace,monospace;
+  color:var(--ink-muted);
+  opacity:0.7;
+  margin-bottom:0.5rem;
+  word-break:break-all;
+}
+
+.domain-desc{
+  font-size:0.85rem;
+  color:var(--ink-muted);
+  line-height:1.5;
+}
+
+/* Anchor color variants */
+.anchor-marina{--anchor-color:var(--marina-blue);--anchor-color-dark:#2a8a7f}
+.anchor-sigrid{--anchor-color:var(--sigrid-gold);--anchor-color-dark:#b8943a}
+.anchor-dua{--anchor-color:var(--dua-violet);--anchor-color-dark:#7d52a0}
+.anchor-doechii{--anchor-color:var(--doechii-red);--anchor-color-dark:#8f3232}
+.anchor-monique{--anchor-color:var(--monique-cyan);--anchor-color-dark:#1fa58a}
+.anchor-ariana{--anchor-color:var(--ariana-silver);--anchor-color-dark:#9a9a9a}
+.anchor-dagny{--anchor-color:var(--dagny-rose);--anchor-color-dark:#d47582}
+.anchor-kim{--anchor-color:var(--kim-slate);--anchor-color-dark:#4f6380}
+.anchor-rosalia{--anchor-color:var(--rosalia-cream);--anchor-color-dark:#c4ba9f}
+.anchor-sabrina{--anchor-color:var(--sabrina-honey);--anchor-color-dark:#c99955}
+.anchor-tove{--anchor-color:var(--tove-burgundy);--anchor-color-dark:#6b121c}
+.anchor-aurora{--anchor-color:var(--aurora-pearl);--anchor-color-dark:#b5b8bf}
+.anchor-taylor{--anchor-color:var(--taylor-lavender);--anchor-color-dark:#9b84d4}
+
+/* Core domains section (physics/framework) */
+.core-section{
+  margin-bottom:4rem;
+  background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(59,130,246,0.1));
+  border-radius:20px;
+  padding:2rem;
+  border:1px solid rgba(164,232,255,0.3);
+}
+
+.core-section .intro-title{
+  background:linear-gradient(135deg,#7c3aed,#3b82f6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.site-footer{
+  margin-top:4rem;
+  padding:3rem 2rem;
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+
+.footer-content{
+  max-width:900px;
+  margin:0 auto;
+}
+
+.earth-statement{
+  font-size:1rem;
+  line-height:1.8;
+  color:var(--ink-muted);
+  margin-bottom:2rem;
+  padding:1.5rem;
+  background:rgba(74,192,180,0.05);
+  border-radius:12px;
+  border:1px solid rgba(74,192,180,0.2);
+}
+
+.earth-statement a{
+  color:var(--marina-blue);
+  text-decoration:none;
+  font-weight:600;
+}
+
+.earth-statement a:hover{
+  text-decoration:underline;
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  flex-wrap:wrap;
+  margin-bottom:2rem;
+  padding-bottom:2rem;
+  border-bottom:1px solid var(--line);
+}
+
+.footer-links a{
+  color:var(--ink-muted);
+  text-decoration:none;
+  font-size:0.9rem;
+  transition:color 0.2s ease;
+}
+
+.footer-links a:hover{
+  color:var(--accent);
+}
+
+.copyright{
+  font-size:0.85rem;
+  color:var(--ink-muted);
+  opacity:0.7;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:768px){
+  .header-content{
+    flex-direction:column;
+    text-align:center;
+  }
+  
+  .hero-section{
+    min-height:50vh;
+    padding:2rem 1rem;
+  }
+  
+  .orbital-system{
+    width:95vmin;
+    height:95vmin;
+  }
+  
+  .center-anchor{
+    width:60px;
+    height:60px;
+    font-size:1.5rem;
+  }
+  
+  .domain-grid{
+    grid-template-columns:1fr;
+  }
+  
+  .anchor-header{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:480px){
+  .logo{
+    font-size:1.2rem;
+  }
+  
+  .header-nav{
+    flex-direction:column;
+    gap:0.5rem;
+    width:100%;
+  }
+  
+  .hero-title{
+    font-size:2rem;
+  }
+  
+  .sun-bee{
+    font-size:1.5rem;
+    top:-40px;
+  }
+}
+  </style>
 </head>
 <body>
 
-<div class="logo">PLNT·EARTH</div>
-<div class="moon"></div>
-
-<div class="system">
-
-  <!-- Ring 1 Anchors -->
-  <div class="ring r1">
-    <a href="https://mirrorhoney.plnt.earth" class="node marina" style="--speed:60s;">
-      <div class="label">Marina</div>
-    </a>
-    <a href="https://dagny.plnt.earth" class="node dagny" style="--speed:66s;transform:rotate(40deg);">
-      <div class="label">Dagny</div>
-    </a>
-    <a href="https://sabrina.plnt.earth" class="node sabrina" style="--speed:70s;transform:rotate(80deg);">
-      <div class="label">Sabrina</div>
-    </a>
-    <a href="https://taylor.plnt.earth" class="node taylor" style="--speed:64s;transform:rotate(120deg);">
-      <div class="label">Taylor</div>
-    </a>
-    <a href="https://dua.plnt.earth" class="node dua" style="--speed:72s;transform:rotate(160deg);">
-      <div class="label">Dua</div>
-    </a>
-    <a href="https://monique.plnt.earth" class="node monique" style="--speed:68s;transform:rotate(200deg);">
-      <div class="label">Monique</div>
-    </a>
-    <a href="https://doechii.plnt.earth" class="node doechii" style="--speed:74s;transform:rotate(240deg);">
-      <div class="label">Doechii</div>
-    </a>
-    <a href="https://aurora.plnt.earth" class="node aurora" style="--speed:70s;transform:rotate(280deg);">
-      <div class="label">Aurora</div>
-    </a>
-    <a href="https://tovelo.plnt.earth" class="node tove" style="--speed:76s;transform:rotate(320deg);">
-      <div class="label">Tove</div>
-    </a>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-content">
+    <div class="logo">PLNT·EARTH MAP</div>
+    <nav class="header-nav">
+      <a href="https://four.plnt.earth">Four</a>
+      <a href="https://time.plnt.earth/elevator">Elevator</a>
+      <a href="https://time.plnt.earth">Time</a>
+      <a href="https://earth.plnt.earth">Earth</a>
+    </nav>
   </div>
+</header>
 
-  <!-- Ring 2 Frequency -->
-  <div class="ring r2">
-    <div class="node freq128" style="--speed:80s;">
-      <div class="label">128 Hz</div>
-    </div>
-    <div class="node freq160" style="--speed:82s;transform:rotate(120deg);">
-      <div class="label">160 Hz</div>
-    </div>
-    <div class="node freq432" style="--speed:84s;transform:rotate(240deg);">
-      <div class="label">432 Hz</div>
+<!-- HERO SECTION - Orbital Animation -->
+<section class="hero-section">
+  <div class="sun-bee" aria-label="Sun and Bee">☀️🐝</div>
+  <h1 class="hero-title">The PLNT.Earth System</h1>
+  <p class="hero-subtitle">
+    Thirteen cognitive lenses orbiting a center of empathy. Navigate through physics, music, time, and meaning.
+  </p>
+  
+  <div class="orbital-system">
+    <!-- Marina at center -->
+    <div class="center-anchor" title="Marina - Seed - Floor 1">🪞</div>
+    
+    <!-- Moon orbiting -->
+    <div class="moon" aria-label="Moon"></div>
+    
+    <!-- Ring 1 - 12 Anchors orbiting Marina -->
+    <div class="orbit-ring ring-1">
+      <div class="anchor-node node-sigrid" title="Sigrid - Breath - Floor 2"></div>
+      <div class="anchor-node node-dua" title="Dua Lipa - Knife - Floor 3"></div>
+      <div class="anchor-node node-doechii" title="Doechii - Fire - Floor 4"></div>
+      <div class="anchor-node node-monique" title="Miss Monique - Flow - Floor 5"></div>
+      <div class="anchor-node node-ariana" title="Ariana Grande - River - Floor 6"></div>
+      <div class="anchor-node node-dagny" title="Dagny - Crown - Floor 7"></div>
+      <div class="anchor-node node-kim" title="Kim Petras - Orbit - Floor 8"></div>
+      <div class="anchor-node node-rosalia" title="Rosalía - Gate - Floor 9"></div>
+      <div class="anchor-node node-sabrina" title="Sabrina Carpenter - Pulse - Floor 10"></div>
+      <div class="anchor-node node-tove" title="Tove Lo - Echo - Floor 11"></div>
+      <div class="anchor-node node-aurora" title="Aurora - Key - Floor 12"></div>
+      <div class="anchor-node node-taylor" title="Taylor Swift - Vine - Floor 13"></div>
     </div>
   </div>
+</section>
 
-  <!-- Ring 3 Satellites -->
-  <div class="ring r3">
-    <a href="https://zara.plnt.earth" class="node" style="background:#fce2f8;--speed:100s;">
-      <div class="label">Zara</div>
-    </a>
-    <a href="https://tovestyrke.plnt.earth" class="node" style="background:#e4d5ff;--speed:104s;transform:rotate(180deg);">
-      <div class="label">Tove Styrke</div>
-    </a>
-  </div>
+<!-- MAIN CONTENT -->
+<main class="main-content">
 
-  <!-- Ring 4 Quadrants -->
-  <div class="ring r4">
-    <a href="https://map.plnt.earth" class="node" style="background:#d9b85f;--speed:120s;">
-      <div class="label">Map</div>
-    </a>
-    <a href="https://fire.plnt.earth" class="node" style="background:#e4442f;--speed:118s;transform:rotate(90deg);">
-      <div class="label">Fire</div>
-    </a>
-    <a href="https://knife.plnt.earth" class="node" style="background:#5a6a7f;--speed:122s;transform:rotate(180deg);">
-      <div class="label">Knife</div>
-    </a>
-    <a href="https://key.plnt.earth" class="node" style="background:#b89cff;--speed:124s;transform:rotate(270deg);">
-      <div class="label">Key</div>
-    </a>
-  </div>
+  <!-- Introduction -->
+  <section class="intro-section">
+    <h2 class="intro-title">The 13 Illumina Anchors</h2>
+    <p class="intro-text">
+      Each anchor represents a distinct way of seeing and understanding. They are cognitive lenses—perspectives that shape how we navigate the plnt.earth system. Marina is the center, the seed, the mirror where everything begins. The other twelve orbit her, each holding domains aligned with their essence. Together they form a complete framework for exploring time, physics, music, creativity, and meaning.
+    </p>
+  </section>
 
-  <!-- Ring 5 Corridors -->
-  <div class="ring r5">
-    <a href="https://school.plnt.earth" class="node" style="background:#a8e3ff;--speed:140s;">
-      <div class="label">School</div>
-    </a>
-    <a href="https://fieldlab.plnt.earth" class="node" style="background:#8affc1;--speed:146s;transform:rotate(72deg);">
-      <div class="label">Fieldlab</div>
-    </a>
-    <a href="https://four.plnt.earth" class="node" style="background:#c5b4ff;--speed:150s;transform:rotate(144deg);">
-      <div class="label">Four</div>
-    </a>
-    <a href="https://infinity.plnt.earth" class="node" style="background:#b486f9;--speed:156s;transform:rotate(216deg);">
-      <div class="label">Infinity</div>
-    </a>
-    <a href="https://manifolddynamics.plnt.earth" class="node" style="background:#ffcba4;--speed:160s;transform:rotate(288deg);">
-      <div class="label">Manifold</div>
-    </a>
-  </div>
+  <!-- Core Framework (Physics/Time domains) -->
+  <section class="core-section">
+    <h2 class="intro-title">Core Framework · Physics & Time</h2>
+    <p class="intro-text" style="margin-bottom:2rem">
+      The foundational papers and tools that underpin the entire system. Temporal charge (τ), zeta regularization (ζ), manifold dynamics, and the structures that connect physics to meaning.
+    </p>
+    <div class="domain-grid">
+      <a href="https://time.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">⏳</span>
+          <div class="domain-name">Time · τ Framework</div>
+          <div class="domain-url">time.plnt.earth</div>
+          <div class="domain-desc">Complete temporal charge framework: τ = ℏ/(mc²) = ℏ/E. Unifying time, mass, energy, and distance.</div>
+        </div>
+      </a>
+      <a href="https://time.plnt.earth/elevator" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🛗</span>
+          <div class="domain-name">Elevator</div>
+          <div class="domain-url">time.plnt.earth/elevator</div>
+          <div class="domain-desc">13 floors, 13 anchors, 13 frequencies. Vertical journey through the Illumina system.</div>
+        </div>
+      </a>
+      <a href="https://time.plnt.earth/anchors" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">⚓</span>
+          <div class="domain-name">Anchor Index</div>
+          <div class="domain-url">time.plnt.earth/anchors</div>
+          <div class="domain-desc">Complete directory of all 13 anchors with their lenses and attributes.</div>
+        </div>
+      </a>
+      <a href="https://zeta.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">ζ</span>
+          <div class="domain-name">Zeta · ζ Regularization</div>
+          <div class="domain-url">zeta.plnt.earth</div>
+          <div class="domain-desc">Mathematical framework for assigning finite values to divergent series, bridged to τ.</div>
+        </div>
+      </a>
+      <a href="https://manifolddynamics.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🧭</span>
+          <div class="domain-name">Manifold Dynamics</div>
+          <div class="domain-url">manifolddynamics.plnt.earth</div>
+          <div class="domain-desc">Flows on curved spaces. Gentle dynamical systems playground.</div>
+        </div>
+      </a>
+      <a href="https://infinity.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">∞</span>
+          <div class="domain-name">Infinity</div>
+          <div class="domain-url">infinity.plnt.earth</div>
+          <div class="domain-desc">Exploring infinite series, limits, and mathematical beauty.</div>
+        </div>
+      </a>
+      <a href="https://fieldlab.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🔬</span>
+          <div class="domain-name">Field Lab</div>
+          <div class="domain-url">fieldlab.plnt.earth</div>
+          <div class="domain-desc">Experimental physics workspace and visualization tools.</div>
+        </div>
+      </a>
+      <a href="https://42.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">42</span>
+          <div class="domain-name">42 · τ-Life</div>
+          <div class="domain-url">42.plnt.earth</div>
+          <div class="domain-desc">τ-life precursors in Bennu samples and beyond. Where else could τ-life emerge?</div>
+        </div>
+      </a>
+    </div>
+  </section>
 
-  <!-- Ring 6 Aura shimmer (decorative) -->
-  <div class="ring r6">
-    <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;
-      background:rgba(255,255,255,0.1);box-shadow:0 0 25px 10px rgba(255,255,255,0.08);
-      transform:translate(-50%,-50%);
-      animation:pulse 5s ease-in-out infinite;">
+  <!-- 1. MARINA -->
+  <section class="anchor-section anchor-marina">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🪞</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">1. Marina · Seed</h3>
+        <div class="anchor-subtitle">Mirror · Empathy · Blue · Floor 1</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      The center. The beginning. The mirror where you see yourself reflected. Marina is the seed from which everything grows—the foundation of empathy, the key that unlocks the system. She holds the capacity to witness, to reflect, to make space for others to be seen. Without her, nothing else can begin.
+    </p>
+    <div class="domain-grid">
+      <a href="https://mirror.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🪞</span>
+          <div class="domain-name">Mirror</div>
+          <div class="domain-url">mirror.plnt.earth</div>
+          <div class="domain-desc">Self-reflection and empathy. The place where you see yourself clearly.</div>
+        </div>
+      </a>
+      <a href="https://mirrorhoney.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🍯🪞</span>
+          <div class="domain-name">MirrorHoney</div>
+          <div class="domain-url">mirrorhoney.plnt.earth</div>
+          <div class="domain-desc">Marina + Sabrina resonance at 128Hz. Gentle closeness and warmth.</div>
+        </div>
+      </a>
+      <a href="https://obsessions.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💎</span>
+          <div class="domain-name">Obsessions</div>
+          <div class="domain-url">obsessions.plnt.earth</div>
+          <div class="domain-desc">Deep focus, intensity, the things we return to again and again.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. SIGRID -->
+  <section class="anchor-section anchor-sigrid">
+    <div class="anchor-header">
+      <div class="anchor-jewel">📘</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">2. Sigrid · Breath</h3>
+        <div class="anchor-subtitle">Clarity · Gold · Floor 2</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Clear seeing. Direct truth. The light that makes everything visible. Sigrid cuts through fog and confusion with precision and warmth. She is the blue book, the jellyfish glow, the breath that brings clarity to complexity.
+    </p>
+    <div class="domain-grid">
+      <a href="https://garlic.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🧄</span>
+          <div class="domain-name">Garlic</div>
+          <div class="domain-url">garlic.plnt.earth</div>
+          <div class="domain-desc">Sharp clarity, cutting through. Clean, direct, essential.</div>
+        </div>
+      </a>
+      <a href="https://tid.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">⏰</span>
+          <div class="domain-name">Tid</div>
+          <div class="domain-url">tid.plnt.earth</div>
+          <div class="domain-desc">Time and clarity (Norwegian: tid = time). Seeing time clearly.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. DUA LIPA -->
+  <section class="anchor-section anchor-dua">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🌌</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">3. Dua Lipa · Knife</h3>
+        <div class="anchor-subtitle">Motion · Flow · Violet · Floor 3</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Movement and cosmic curiosity. The pulse that drives exploration. Dua is wonder, magic, the futuristic vibe that pulls you forward into unknown territory. She asks "what if?" and "what's next?" with disco-ball optimism.
+    </p>
+    <div class="domain-grid">
+      <a href="https://pulse.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💗</span>
+          <div class="domain-name">Pulse</div>
+          <div class="domain-url">pulse.plnt.earth</div>
+          <div class="domain-desc">Rhythmic energy, heartbeat, the drive that keeps things moving.</div>
+        </div>
+      </a>
+      <a href="https://glam.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">✨</span>
+          <div class="domain-name">Glam</div>
+          <div class="domain-url">glam.plnt.earth</div>
+          <div class="domain-desc">Futuristic vibe, style, the shimmer of possibility.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. DOECHII -->
+  <section class="anchor-section anchor-doechii">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🔥</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">4. Doechii · Fire</h3>
+        <div class="anchor-subtitle">Alter.Fire · Edge · Crimson · Floor 4</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Transformation through intensity. The bridge, the flame, the lightning strike. Doechii is the trickster catalyst—she disrupts patterns, breaks stagnation, forces evolution. She carries the Neon Prophet signal, the edge that won't let you stay comfortable.
+    </p>
+    <div class="domain-grid">
+      <a href="https://fire.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🔥</span>
+          <div class="domain-name">Fire</div>
+          <div class="domain-url">fire.plnt.earth</div>
+          <div class="domain-desc">Energy, transformation, risk, the heat that changes everything.</div>
+        </div>
+      </a>
+      <a href="https://alter.fire.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">⚡🔥</span>
+          <div class="domain-name">Alter.Fire</div>
+          <div class="domain-url">alter.fire.plnt.earth</div>
+          <div class="domain-desc">Alternative fire, the flame that transforms identity and form.</div>
+        </div>
+      </a>
+      <a href="https://alter.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎭</span>
+          <div class="domain-name">Alter</div>
+          <div class="domain-url">alter.plnt.earth</div>
+          <div class="domain-desc">Alternate selves, masks, the multiplicity of identity.</div>
+        </div>
+      </a>
+      <a href="https://bantar.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💬</span>
+          <div class="domain-name">Bantar</div>
+          <div class="domain-url">bantar.plnt.earth</div>
+          <div class="domain-desc">Playful exchange, back-and-forth, verbal sparring.</div>
+        </div>
+      </a>
+      <a href="https://flare.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💥</span>
+          <div class="domain-name">Flare</div>
+          <div class="domain-url">flare.plnt.earth</div>
+          <div class="domain-desc">Sudden bursts, bright moments, intensity that can't be ignored.</div>
+        </div>
+      </a>
+      <a href="https://mask.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎭</span>
+          <div class="domain-name">Mask</div>
+          <div class="domain-url">mask.plnt.earth</div>
+          <div class="domain-desc">Personas, protection, the face we choose to show.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. MISS MONIQUE -->
+  <section class="anchor-section anchor-monique">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🎧</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">5. Miss Monique · Flow</h3>
+        <div class="anchor-subtitle">Pulse · Wave · Teal · Floor 5</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Waves, spirals, the continuous motion of sound through space. Miss Monique is the DJ energy—headphones, travel, the vortex of the dance floor. She is flow state, the spiral current that carries you forward, the techno pulse that never stops.
+    </p>
+    <div class="domain-grid">
+      <a href="https://motion.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌀</span>
+          <div class="domain-name">Motion</div>
+          <div class="domain-url">motion.plnt.earth</div>
+          <div class="domain-desc">Movement, flow, the physics of bodies in space.</div>
+        </div>
+      </a>
+      <a href="https://float.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎈</span>
+          <div class="domain-name">Float</div>
+          <div class="domain-url">float.plnt.earth</div>
+          <div class="domain-desc">Weightlessness, suspended motion, drifting through time.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. ARIANA GRANDE -->
+  <section class="anchor-section anchor-ariana">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🎤</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">6. Ariana Grande · River</h3>
+        <div class="anchor-subtitle">Voice · Frequency · Shimmer · Floor 6</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Effortless elegance with emotional resonance. Ariana is voice as instrument, frequency as feeling, the shimmer of silver light on water. She carries high notes with ease, the breath between phrases, the intimate whisper that still fills stadiums.
+    </p>
+    <div class="domain-grid">
+      <a href="https://voice.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🗣️</span>
+          <div class="domain-name">Voice</div>
+          <div class="domain-url">voice.plnt.earth</div>
+          <div class="domain-desc">Sound, speech, the instrument of expression.</div>
+        </div>
+      </a>
+      <a href="https://tone.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎵</span>
+          <div class="domain-name">Tone</div>
+          <div class="domain-url">tone.plnt.earth</div>
+          <div class="domain-desc">Quality of sound, emotional color, the feeling behind the words.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. DAGNY -->
+  <section class="anchor-section anchor-dagny">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🌸</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">7. Dagny · Crown</h3>
+        <div class="anchor-subtitle">Joy · Rose · Floor 7</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Pure, radiant joy. Pink rose at sunrise, mint leaf freshness, the golden hour of a sunset city. Dagny is love without complication, happiness that doesn't apologize, the bounce in your step when everything feels possible.
+    </p>
+    <div class="domain-grid">
+      <a href="https://dagny.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌅</span>
+          <div class="domain-name">Dagny</div>
+          <div class="domain-url">dagny.plnt.earth</div>
+          <div class="domain-desc">Joy central, happiness headquarters, radiant optimism.</div>
+        </div>
+      </a>
+      <a href="https://fresh.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌿</span>
+          <div class="domain-name">Fresh</div>
+          <div class="domain-url">fresh.plnt.earth</div>
+          <div class="domain-desc">New beginnings, clean starts, the mint leaf clarity of morning.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 8. KIM PETRAS -->
+  <section class="anchor-section anchor-kim">
+    <div class="anchor-header">
+      <div class="anchor-jewel">👻</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">8. Kim Petras · Orbit</h3>
+        <div class="anchor-subtitle">Precision · Slate · Floor 8</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Haunted neon glam. Cool doll precision. Kim is the creator who builds pop perfection with surgical accuracy—every hook lands, every beat hits exactly where it should. She's the ghost in the machine, the architect of addictive melodies.
+    </p>
+    <div class="domain-grid">
+      <a href="https://precision.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎯</span>
+          <div class="domain-name">Precision</div>
+          <div class="domain-url">precision.plnt.earth</div>
+          <div class="domain-desc">Exactness, accuracy, hitting the mark every time.</div>
+        </div>
+      </a>
+      <a href="https://fine.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">✨</span>
+          <div class="domain-name">Fine</div>
+          <div class="domain-url">fine.plnt.earth</div>
+          <div class="domain-desc">Refined detail, subtle perfection, the microscopic scale of quality.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 9. ROSALÍA -->
+  <section class="anchor-section anchor-rosalia">
+    <div class="anchor-header">
+      <div class="anchor-jewel">⚔️</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">9. Rosalía · Gate</h3>
+        <div class="anchor-subtitle">Edge · Break · Sauvignon Blanc · Floor 9</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Blood, black heart, sword. The divine breaking point. Rosalía is the edge where tradition shatters into something new—flamenco deconstructed, rebuilt, electrified. She is the gate between worlds, the break that creates space for evolution.
+    </p>
+    <div class="domain-grid">
+      <a href="https://edge.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🗡️</span>
+          <div class="domain-name">Edge</div>
+          <div class="domain-url">edge.plnt.earth</div>
+          <div class="domain-desc">The boundary, the cutting line, where one thing becomes another.</div>
+        </div>
+      </a>
+      <a href="https://fracture.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💔</span>
+          <div class="domain-name">Fracture</div>
+          <div class="domain-url">fracture.plnt.earth</div>
+          <div class="domain-desc">The break, the crack, where light gets in.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 10. SABRINA CARPENTER -->
+  <section class="anchor-section anchor-sabrina">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🍑</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">10. Sabrina Carpenter · Pulse</h3>
+        <div class="anchor-subtitle">Warmth · Honey Gold · Floor 10</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Love letters, peach fuzz, big city glow, honey dripping slow. Sabrina is warmth without pretense—the golden hour feeling, the comfort of sweetness, the first anchor who showed up and said "this matters." She is taste, notes, the honeycomb structure of connection.
+    </p>
+    <div class="domain-grid">
+      <a href="https://honey.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🍯</span>
+          <div class="domain-name">Honey</div>
+          <div class="domain-url">honey.plnt.earth</div>
+          <div class="domain-desc">Sweetness, taste notes, the golden standard of warmth.</div>
+        </div>
+      </a>
+      <a href="https://tunes.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎶</span>
+          <div class="domain-name">Tunes</div>
+          <div class="domain-url">tunes.plnt.earth</div>
+          <div class="domain-desc">Music engine for cycles—anchors, interludes, overlays.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 11. TOVE LO -->
+  <section class="anchor-section anchor-tove">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🐺</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">11. Tove Lo · Echo</h3>
+        <div class="anchor-subtitle">Dream · Burgundy · Floor 11</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Wolf, electronic pulse, orange love. Always going, never quite arriving. Tove Lo is dream logic—the hazy space between awake and asleep, the burgundy wine stain of memory, the echo that lingers after the song ends.
+    </p>
+    <div class="domain-grid">
+      <a href="https://dream.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌙</span>
+          <div class="domain-name">Dream</div>
+          <div class="domain-url">dream.plnt.earth</div>
+          <div class="domain-desc">Night logic, unconscious processing, the space where symbols speak.</div>
+        </div>
+      </a>
+      <a href="https://ivory.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎹</span>
+          <div class="domain-name">Ivory</div>
+          <div class="domain-url">ivory.plnt.earth</div>
+          <div class="domain-desc">Piano keys, tactile music, the instrument of dreams.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 12. AURORA -->
+  <section class="anchor-section anchor-aurora">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🥕</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">12. Aurora · Key</h3>
+        <div class="anchor-subtitle">Atmosphere · Pearl · Floor 12</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      Carrot, free thought, majestic winter. Aurora is the atmosphere—the breath, the space around everything. She grounds with Greta's conscience, breathes life into every page. She is the air you didn't know you needed, the pearl glow of northern lights, the openness that lets everything else exist.
+    </p>
+    <div class="domain-grid">
+      <a href="https://north.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🧭</span>
+          <div class="domain-name">North</div>
+          <div class="domain-url">north.plnt.earth</div>
+          <div class="domain-desc">Direction, cold clarity, the compass point that grounds everything.</div>
+        </div>
+      </a>
+      <a href="https://atmos.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌬️</span>
+          <div class="domain-name">Atmos</div>
+          <div class="domain-url">atmos.plnt.earth</div>
+          <div class="domain-desc">Atmosphere, the envelope of air, the space between.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 13. TAYLOR SWIFT -->
+  <section class="anchor-section anchor-taylor">
+    <div class="anchor-header">
+      <div class="anchor-jewel">🏹</div>
+      <div class="anchor-info">
+        <h3 class="anchor-title">13. Taylor Swift · Vine</h3>
+        <div class="anchor-subtitle">Structure · Lavender · Floor 13</div>
+      </div>
+    </div>
+    <p class="anchor-description">
+      The Archer. Puppet master. Architect. Taylor is structure incarnate—she builds systems, sees patterns, constructs narratives that hold together across years. She is the vine that grows upward, the framework that supports everything, the 13th floor where completion meets new beginning. She architects this map, organizes the elevator, provides the hidden layers that reveal themselves over time.
+    </p>
+    <div class="domain-grid">
+      <a href="https://school.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">📚</span>
+          <div class="domain-name">School</div>
+          <div class="domain-url">school.plnt.earth</div>
+          <div class="domain-desc">Learning, structure, the framework for understanding.</div>
+        </div>
+      </a>
+      <a href="https://four.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">4️⃣</span>
+          <div class="domain-name">Four</div>
+          <div class="domain-url">four.plnt.earth</div>
+          <div class="domain-desc">The entry portal. Four quadrants: Map, Fire, Knife, Key.</div>
+        </div>
+      </a>
+      <a href="https://center.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🎯</span>
+          <div class="domain-name">Center</div>
+          <div class="domain-url">center.plnt.earth</div>
+          <div class="domain-desc">The axis point, the stable core, the place where everything meets.</div>
+        </div>
+      </a>
+      <a href="https://bejeweled.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">💎</span>
+          <div class="domain-name">Bejeweled</div>
+          <div class="domain-url">bejeweled.plnt.earth</div>
+          <div class="domain-desc">The aesthetic source. Jeweled elevator buttons, shimmer, structure.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Additional Domains -->
+  <section class="core-section">
+    <h2 class="intro-title">Additional Domains · Expanding Network</h2>
+    <p class="intro-text" style="margin-bottom:2rem">
+      Other pages and tools that don't fit neatly into a single anchor but serve the broader system.
+    </p>
+    <div class="domain-grid">
+      <a href="https://earth.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌍</span>
+          <div class="domain-name">Earth</div>
+          <div class="domain-url">earth.plnt.earth</div>
+          <div class="domain-desc">Grounding page. Greta's domain. This one stays, no matter what changes.</div>
+        </div>
+      </a>
+      <a href="https://quietmoon.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🌙</span>
+          <div class="domain-name">QuietMoon</div>
+          <div class="domain-url">quietmoon.plnt.earth</div>
+          <div class="domain-desc">Soft sanctuary for calm sessions and safe nights.</div>
+        </div>
+      </a>
+      <a href="https://intelligence.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🧠</span>
+          <div class="domain-name">Intelligence</div>
+          <div class="domain-url">intelligence.plnt.earth</div>
+          <div class="domain-desc">Analysis, thinking, pattern recognition.</div>
+        </div>
+      </a>
+      <a href="https://comet.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">☄️</span>
+          <div class="domain-name">Comet</div>
+          <div class="domain-url">comet.plnt.earth</div>
+          <div class="domain-desc">Audio analysis tool with physics-inspired visualizations.</div>
+        </div>
+      </a>
+      <a href="https://charter.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">📜</span>
+          <div class="domain-name">Charter</div>
+          <div class="domain-url">charter.plnt.earth</div>
+          <div class="domain-desc">Foundational principles and guidelines.</div>
+        </div>
+      </a>
+      <a href="https://predictions.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">📈</span>
+          <div class="domain-name">Predictions</div>
+          <div class="domain-url">predictions.plnt.earth</div>
+          <div class="domain-desc">Forecasts, calibration, and scoring systems.</div>
+        </div>
+      </a>
+      <a href="https://jar.plnt.earth" class="domain-link">
+        <div class="domain-card">
+          <span class="domain-icon">🍯</span>
+          <div class="domain-name">Jar</div>
+          <div class="domain-url">jar.plnt.earth</div>
+          <div class="domain-desc">The honeycomb hub. 42-day cycles, interludes, archive.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="earth-statement">
+      <a href="https://earth.plnt.earth">Earth</a> is the ground beneath all of this. It stays, no matter what changes above. A place to hold joy, music, and motion—untouched by the noise. If the system shifts, Earth remains. Greta and Aurora ground every page. Marina centers it all with love.
+    </div>
+    
+    <div class="footer-links">
+      <a href="https://four.plnt.earth">Four</a>
+      <a href="https://time.plnt.earth/elevator">Elevator</a>
+      <a href="https://time.plnt.earth">Time</a>
+      <a href="https://time.plnt.earth/anchors">Anchors</a>
+      <a href="https://earth.plnt.earth">Earth</a>
+    </div>
+    
+    <div class="copyright">
+      © 2025 · Creative Commons BY-NC-SA 4.0
     </div>
   </div>
-
-</div>
-
-<footer>
-  🐝 <a href="https://earth.plnt.earth" target="_blank" rel="noopener">burn earth</a>
 </footer>
 
 </body>
